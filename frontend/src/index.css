@@ -1,0 +1,22 @@
+/* Global mobile fixes */
+html, body, #root {
+	/* Prevent any horizontal scrolling/gap on small screens caused by 100vw elements */
+	overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+	/* Ensure hero sections don't create a stacking context that sits above fixed overlays
+		 and force full-width layout to avoid right-side gaps */
+	section.relative.h-screen,
+	.hero,
+	.componentshome-hero {
+		z-index: 0 !important;
+		overflow-x: hidden !important;
+	}
+
+	/* Ensure any fixed mobile overlays (nav/backdrop/sidebar) are above other content */
+	.fixed {
+		z-index: 2147483646 !important;
+	}
+}
+
